@@ -1,0 +1,87 @@
+I have two accounts that I'm using for github one is for personal use and the  other is for work use. I managed to create a ~/.ssh/config configuration to  point to my personal and the work ssh keys. I also have a  main .gitconfig in my user folder that points to other .gitconfig inside the folders I'm using for my own projects and for work related work.  So I want to create a documentation explaining how this works and maybe a quick install in case I need in the future. 
+
+This is my ~/.ssh/config entries related to github
+Host github.helladarion
+  Hostname github.com
+  User git
+  Identityfile ~/.ssh/id_ed25519-rafa
+  IdentitiesOnly yes
+
+Host github.rdprog
+  Hostname github.com
+  User git
+  Identityfile ~/.ssh/id_ed25519
+  IdentitiesOnly yes
+
+Here is my main .gitconfig and the other .gitconfig files
+cat ~/.gitconfig
+# This is Git's per-user configuration file.
+[user]
+# Please adapt and uncomment the following lines:
+#       name = Rafael de Paiva Rogério
+#       email = rrogerio@Rafaels-MacBook-Pro.local
+[includeIf "gitdir/i:~/Documents/work/"]
+  path = ~/Documents/work/.gitconfig
+
+[includeIf "gitdir/i:~/Nextcloud/mac/projects/"]
+  path = ~/Nextcloud/mac/projects/.gitconfig
+
+[includeIf "gitdir/i:~/.password-store/"]
+  path = ~/Nextcloud/mac/projects/.gitconfig
+
+[core]
+  excludesfile = ~/.gitignore
+[init]
+        defaultBranch = main
+10:47:00 [25003] [Rafaels-MacBook-Pro:~/Nextcloud/mac/projects/stt-clip]
+📜 cat ~/Nextcloud/mac/projects/.gitconfig
+[user]
+        name = Rafael de Paiva Rogerio
+        email = helladarion@gmail.com
+[credential]
+        username = helladarion
+[alias]
+        co = checkout
+        ci = commit
+        st = status
+        br = branch
+        hist = log --pretty=format:\"%h %ad | %s%d [%an]\" --graph --date=short
+        type = cat-file -t
+        dump = cat-file -p
+        unstage = reset HEAD --
+        last = log -1 HEAD
+        lol = log --pretty=oneline --abbrev-commit --graph --decorate
+        lone = log --pretty=oneline --abbrev-commit --max-count=20
+        remos = remote -v
+        dt = difftool --dir-diff --no-symlinks
+
+cat ~/Documents/work/.gitconfig
+# This is Git's per-user configuration file.
+[user]
+# Please adapt and uncomment the following lines:
+name = Rafael de Paiva Rogerio
+email = rrogerio@e-xact.com
+[credential]
+  username =  rdprog
+[filter "lfs"]
+        clean = git-lfs clean -- %f
+        smudge = git-lfs smudge -- %f
+        process = git-lfs filter-process
+        required = true
+[alias]
+        co = checkout
+        ci = commit
+        st = status
+        br = branch
+        hist = log --pretty=format:\"%h %ad | %s%d [%an]\" --graph --date=short
+        type = cat-file -t
+        dump = cat-file -p
+        unstage = reset HEAD --
+        last = log -1 HEAD
+        lol = log --pretty=oneline --abbrev-commit --graph --decorate
+        lone = log --pretty=oneline --abbrev-commit --max-count=20
+        remos = remote -v
+        dt = difftool --dir-diff --no-symlinks
+
+This here is an example on how I setup the git remote to use the ~/.ssh/config entries
+git remote set-url origin git@github.helladarion:helladarion/nvim-dictation.git
